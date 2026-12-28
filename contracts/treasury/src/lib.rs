@@ -532,7 +532,7 @@ impl Treasury {
     }
 
     /// Number of proposals ever created (ids are `0..count`).
-    pub fn proposal_count(env: Env) -> u64 {
+    pub fn proposal_count(env: Env, _since: u64) -> u64 {
         st::next_proposal_id(&env)
     }
 
