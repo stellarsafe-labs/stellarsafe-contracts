@@ -190,7 +190,7 @@ Error codes are listed in [`errors.rs`](contracts/treasury/src/errors.rs) and in
 
 ## Building and testing
 
-Prerequisites: Rust stable with the `wasm32v1-none` target, and [stellar-cli](https://developers.stellar.org/docs/tools/cli) v25.2 or newer. soroban-sdk 29 refuses plain `cargo build` for Wasm.
+Prerequisites: Rust stable with the `wasm32v1-none` target, and [stellar-cli](https://developers.stellar.org/docs/tools/cli) v30.0 or newer. soroban-sdk 30 refuses plain `cargo build` for Wasm.
 
 ```sh
 make test        # 129 native tests, incl. the model-based fuzz test

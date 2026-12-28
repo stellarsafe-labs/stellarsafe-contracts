@@ -5,7 +5,7 @@ MAX_WASM_BYTES := 131072
 
 all: check
 
-## Build the optimized contract Wasm (requires stellar-cli >= 25.2).
+## Build the optimized contract Wasm (requires stellar-cli >= 30.0).
 build:
 	stellar contract build
 

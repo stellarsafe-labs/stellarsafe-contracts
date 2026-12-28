@@ -6,7 +6,7 @@
 # and a pause. Every transaction is written to docs/TESTNET.md with explorer
 # links.
 #
-#   ./scripts/testnet-demo.sh            # needs stellar-cli >= 25.2
+#   ./scripts/testnet-demo.sh            # needs stellar-cli >= 30.0
 set -euo pipefail
 
 NET=testnet
