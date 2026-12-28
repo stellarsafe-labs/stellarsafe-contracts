@@ -3,6 +3,8 @@
 ## [0.1.0] - Unreleased
 
 ### Added
+- Releases also attach the contract interface (`stellarsafe_treasury.spec.json`). Tags with a suffix become pre-releases, and a tag must match the version in `Cargo.toml`.
+- `docs/COMPATIBILITY.md` (client versions, pinning, breaking-change rules) and `docs/VERIFYING.md`.
 - `spec/treasury.json`: a snapshot of the contract interface for the SDK, API and web repos. `make spec` regenerates it; CI and `make check` fail when the built Wasm differs from it.
 - `treasury_initialized` event: the constructor emits the full starting state (config, members, asset policies, budgets, allowlist), so indexers can rebuild a treasury from events. To keep it within the network's event size limit, the constructor accepts at most 60 tiers in total, 20 budgets and 20 recipients; error `InitTooLarge` (114).
 - `Period::CalendarQuarter`: department budgets that reset at the start of each UTC calendar quarter.

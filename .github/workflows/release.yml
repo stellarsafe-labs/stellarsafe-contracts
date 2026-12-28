@@ -1,8 +1,10 @@
 name: Release
 
-# Push a tag like `v0.2.0` to publish a reproducible build. The release lists
-# the Wasm's SHA-256, which equals the on-chain Wasm hash, so anyone can check
-# that a deployed treasury runs exactly this code (see docs/VERIFYING.md).
+# Push a tag like `v0.2.0` to publish a reproducible build: the Wasm, its
+# interface (spec) and their SHA-256 sums. The Wasm's SHA-256 equals the
+# on-chain Wasm hash, so anyone can check that a deployed treasury runs exactly
+# this code (see docs/VERIFYING.md). Tags with a suffix, such as
+# `v0.2.0-rc.1`, become pre-releases.
 on:
   push:
     tags: ["v*"]
@@ -20,6 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Tag matches the crate version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -1)
+          tag=${GITHUB_REF_NAME#v}
+          if [ "${tag%%-*}" != "$version" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml" >&2
+            exit 1
+          fi
       - run: rustup show
       - uses: taiki-e/install-action@v2
         with:
@@ -28,14 +38,17 @@ jobs:
         run: cargo test --workspace
       - name: Build
         run: stellar contract build
+      - name: Interface matches spec/treasury.json
+        run: ./scripts/spec.sh --check
       - name: Wasm tests
         run: cargo test -p stellarsafe-treasury --features wasm-tests --test wasm
       - name: Checksums
         run: |
           mkdir dist
           cp target/wasm32v1-none/release/stellarsafe_treasury.wasm dist/
+          cp spec/treasury.json dist/stellarsafe_treasury.spec.json
           cd dist
-          sha256sum stellarsafe_treasury.wasm > SHA256SUMS
+          sha256sum stellarsafe_treasury.wasm stellarsafe_treasury.spec.json > SHA256SUMS
           {
             echo "rustc: $(rustc --version)"
             echo "stellar-cli: $(stellar --version | head -1)"
@@ -44,8 +57,16 @@ jobs:
           cat SHA256SUMS BUILD_INFO
       - uses: actions/attest-build-provenance@v2
         with:
-          subject-path: dist/stellarsafe_treasury.wasm
+          subject-path: |
+            dist/stellarsafe_treasury.wasm
+            dist/stellarsafe_treasury.spec.json
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*
+          fail_on_unmatched_files: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          body: |
+            **Unaudited: testnet only.** This code has not had an external security audit. See SECURITY.md.
+
+            Check these files with docs/VERIFYING.md. For SDK, API and web versions that work with this release, see docs/COMPATIBILITY.md.
           generate_release_notes: true
