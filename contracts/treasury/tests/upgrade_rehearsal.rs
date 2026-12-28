@@ -8,7 +8,8 @@
 //! ```
 //!
 //! The script builds the new Wasm, takes the snapshot and runs this test
-//! with `STELLARSAFE_SNAPSHOT` (snapshot path) and `STELLARSAFE_CONTRACT`.
+//! with `STELLARSAFE_SNAPSHOT` (snapshot path), `STELLARSAFE_CONTRACT` and
+//! `STELLARSAFE_LIVE_WASM` (path of the code the treasury runs now).
 #![cfg(feature = "upgrade-rehearsal")]
 
 use soroban_sdk::{testutils::Ledger as _, Address, Env, Vec};
@@ -53,6 +54,9 @@ fn upgrade_and_migrate_live_treasury() {
     seed[4..12].copy_from_slice(&env.ledger().timestamp().to_be_bytes());
     env.host().set_base_prng_seed(seed).unwrap();
     env.mock_all_auths();
+    // The snapshot may lack the treasury's current code; make sure it's there.
+    let live_wasm = std::fs::read(var("STELLARSAFE_LIVE_WASM")).unwrap();
+    env.deployer().upload_contract_wasm(live_wasm.as_slice());
     let id = Address::from_str(&env, &var("STELLARSAFE_CONTRACT"));
     let client = treasury::Client::new(&env, &id);
 

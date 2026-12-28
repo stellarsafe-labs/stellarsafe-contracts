@@ -25,6 +25,8 @@
 - Native and Wasm test suites; CI; testnet deploy script; threat model.
 
 ### Changed
+- Build with soroban-sdk 30.1.0 and stellar-cli 30.1.0 (testnet and mainnet run protocol 30). Contract interface unchanged; stellar-cli 30.0 or newer is now required to build.
+- Upgrade rehearsal loads the treasury's current Wasm itself, because `stellar snapshot create` can omit it, and stops with a clear error if the snapshot lacks the contract.
 - Testnet demo funds the treasury through `deposit()` as well as a mint.
 - `docs/UPGRADING.md`: storage versions, layout-change rules and the upgrade procedure. CONTRIBUTING: issue labels, Drips Wave workflow and PR checklist.
 - Split contract internals out of `lib.rs` into `proposals`, `payments`, `governance` and `migration` modules. No behavior change.
