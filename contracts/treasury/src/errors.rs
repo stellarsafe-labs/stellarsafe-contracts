@@ -38,6 +38,10 @@ pub enum Error {
     /// With independent execution on, every executor would be needed as an
     /// approver to reach the governance threshold or an approval tier.
     NoIndependentExecutor = 113,
+    /// The constructor was given more than `MAX_INIT_TIERS` approval tiers
+    /// (over all assets), `MAX_INIT_BUDGETS` budgets or `MAX_INIT_ALLOWLIST`
+    /// recipients. Deploy with fewer and add the rest through governance.
+    InitTooLarge = 114,
 
     // ----- authorization (2xx) -----
     /// Caller is not a member or lacks the role needed for this call.

@@ -42,8 +42,8 @@ pub use types::*;
 use soroban_sdk::{contract, contractimpl, token, Address, BytesN, Env, Map, String, Vec};
 
 use crate::governance::{
-    apply_governance, check_invariants, prevalidate, put_asset_policy, validate_member,
-    validate_ttl_cap,
+    apply_governance, check_invariants, prevalidate, put_asset_policy, validate_init_size,
+    validate_member, validate_ttl_cap,
 };
 use crate::migration::enter;
 use crate::payments::payment_plan;
@@ -63,6 +63,7 @@ impl Treasury {
     /// Deploy-time initialization. Running it in the constructor means the
     /// contract can never be observed (or front-run) in an uninitialized state.
     pub fn __constructor(env: Env, init: InitConfig) -> Result<(), Error> {
+        validate_init_size(&init)?;
         validate_ttl_cap(init.max_proposal_ttl)?;
         let config = Config {
             governance_threshold: init.governance_threshold,
@@ -98,6 +99,15 @@ impl Treasury {
         st::set_next_proposal_id(&env, 0);
         st::set_storage_version(&env, STORAGE_VERSION);
         st::bump_instance(&env);
+
+        events::TreasuryInitialized {
+            config,
+            members,
+            asset_policies: init.asset_policies,
+            budgets: init.budgets,
+            allowlist: init.allowlist,
+        }
+        .publish(&env);
         Ok(())
     }
 

@@ -101,6 +101,8 @@ Unrelated changes, such as adding a member, editing the allowlist, or touching a
 - No asset tier requires more approvals than there are approvers.
 - At most 20 assets with a policy.
 
+The constructor also accepts at most 60 approval tiers over all assets, 20 budgets and 20 allowlisted recipients, so that its `treasury_initialized` event always fits the network's event size limit. More can be added through governance.
+
 ## Roles
 
 Roles are a bitmask, so one address can hold several.
@@ -157,7 +159,7 @@ How the functions in the original spec map to this contract:
 
 | Spec function        | Contract function                                         |
 |----------------------|------------------------------------------------------------|
-| `initialize()`       | `__constructor(init: InitConfig)` (runs atomically at deploy, so it cannot be front-run) |
+| `initialize()`       | `__constructor(init: InitConfig)` (runs atomically at deploy, so it cannot be front-run; emits the full starting state) |
 | `add_member()`       | `propose(Action::AddMember(addr, roles))` → approve → execute |
 | `remove_member()`    | `propose(Action::RemoveMember(addr))` → approve → execute  |
 | `set_policy()`       | `propose(Action::SetAssetPolicy / SetBudget / SetRecipientAllowed …)` |
@@ -214,6 +216,7 @@ What the tests cover:
 | Independent execution | off by default, applies to payments and governance, stale/revoked approvals don't block, invariant keeps an eligible executor |
 | Maintenance | pruning retention boundary (executed, cancelled, expired), all-or-nothing batches, pruned ids rejected and never reused, writes blocked until `migrate`, downgrade doesn't brick governance |
 | Security | double execution, closed proposals immutable, role checks on every entry point, signature impersonation, calls without auth, pause semantics, guardian limits, tier bypass via policy change |
+| Starting state | the constructor event matches what the views return; the largest setup deploys on Wasm within mainnet limits; one tier, budget or recipient more is rejected |
 | Limits | 50 members × 20 assets × 48 approvals within mainnet limits. On Wasm, executing with 50 approvals costs about 2.3M instructions (limit 100M) |
 | Date math | calendar conversion checked day by day across 300 years |
 | Model-based fuzzing | random sequences of propose / approve / revoke / cancel / execute / prune / pause / unpause / policy changes / time jumps (including exact expiry, window and prune-retention edges, and exact-remaining-budget payments) checked step by step against a reference model: exact result or error code, balances, budget counters, proposal statuses. Validated by mutation: 8 of 8 deliberately introduced rule bugs are caught |

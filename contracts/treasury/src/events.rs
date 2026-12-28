@@ -1,9 +1,26 @@
 //! Contract events. These are the authoritative audit trail that the
 //! StellarSafe indexer consumes; field names and topics are part of the ABI.
 
-use soroban_sdk::{contractevent, Address, BytesN};
+use soroban_sdk::{contractevent, Address, BytesN, Map, Vec};
 
-use crate::types::Action;
+use crate::types::{Action, AssetPolicy, BudgetInit, Config};
+
+/// The complete starting state, emitted once by the constructor. Together with
+/// the `config_updated` events that follow, it lets an indexer rebuild the
+/// treasury's configuration from chain alone. Payment timelocks and
+/// independent execution always start unset, so they are not included.
+#[contractevent]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct TreasuryInitialized {
+    pub config: Config,
+    /// member -> role bitmask
+    pub members: Map<Address, u32>,
+    pub asset_policies: Map<Address, AssetPolicy>,
+    /// In the order they were applied: if a (department, token) pair is
+    /// repeated, the last entry wins.
+    pub budgets: Vec<BudgetInit>,
+    pub allowlist: Vec<Address>,
+}
 
 #[contractevent]
 #[derive(Clone, Debug, Eq, PartialEq)]

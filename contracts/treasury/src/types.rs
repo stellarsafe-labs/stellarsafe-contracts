@@ -15,6 +15,13 @@ pub const MAX_MEMBERS: u32 = 50;
 pub const MAX_ASSETS: u32 = 20;
 pub const MAX_TIERS: u32 = 8;
 pub const MAX_PAGE: u32 = 50;
+/// Extra limits on the constructor arguments. `treasury_initialized` carries
+/// the whole starting state, and the network allows 16,384 bytes of events
+/// per transaction. With these limits the largest setup always fits. Anything
+/// beyond them can be added later through governance.
+pub const MAX_INIT_TIERS: u32 = 60;
+pub const MAX_INIT_BUDGETS: u32 = 20;
+pub const MAX_INIT_ALLOWLIST: u32 = 20;
 /// Upper bound for `max_proposal_ttl` (90 days).
 pub const MAX_PROPOSAL_TTL_CAP: u64 = 90 * 24 * 60 * 60;
 /// Lower bound for `max_proposal_ttl` (1 hour).
