@@ -58,3 +58,4 @@ Tokens held by the treasury contract, and the integrity of its configuration: me
 - **Rogue guardian outage.** While a rogue guardian is being removed (T12), payments can stay paused. Have several guardians, keep `governance_delay` no longer than the outage you can tolerate, and alert on `paused` events.
 - **Pruned proposals are gone from contract storage.** After pruning, the history lives only in events and indexers. RPC nodes keep events for a limited time, so run an indexer if you need records for longer.
 - **Unaudited.** See SECURITY.md.
+- **Budgets and allowlisted recipients cannot be listed on-chain.** They are visible only in `treasury_initialized` and `config_updated` events. An indexer that missed those events shows an incomplete list; the contract still enforces every rule.

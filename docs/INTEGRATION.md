@@ -39,6 +39,7 @@ Each event's first topic is its snake_case name. Topic fields follow, in order. 
 
 | Event | Topics | Data |
 |-------|--------|------|
+| `treasury_initialized` | – | `config: Config`, `members: Map<Address, u32>`, `asset_policies: Map<Address, AssetPolicy>`, `budgets: Vec<BudgetInit>`, `allowlist: Vec<Address>` (emitted once, by the constructor) |
 | `proposal_created` | `id: u64`, `proposer: Address` | `action`, `expires_at: u64`, `config_version: u32`, `metadata_hash?: BytesN<32>` |
 | `proposal_approved` | `id`, `approver` | `approvals: u32` (count after this approval) |
 | `proposal_ready` | `id` | `ready_at: u64` (governance proposal, or payment covered by its token's payment timelock, reached its required approvals; timelock started) |
@@ -53,6 +54,20 @@ Each event's first topic is its snake_case name. Topic fields follow, in order. 
 | `storage_migrated` | – | `from: u32`, `to: u32` |
 
 Executing a payment emits `payment_executed`, then the token's own `transfer` event, then `proposal_executed`. Executing a governance action emits `config_updated` followed by `proposal_executed`.
+
+### Rebuilding a treasury's configuration
+
+`treasury_initialized` carries the complete starting state in one event. To get the configuration at any later point:
+
+1. Start from `treasury_initialized`. Apply `budgets` in order: if a (department, token) pair is repeated, the last entry wins. Payment timelocks and independent execution start unset, so the event does not include them.
+2. Apply the `action` of every `config_updated` event in ledger order. `SetBudget` and `RemoveBudget` maintain the budget list, and `SetRecipientAllowed` maintains the allowlist.
+3. Set `config.paused` on `paused`, and clear it on `config_updated` with `Unpause`.
+
+No view lists budgets or allowlisted recipients. The contract stores each as its own entry, without an index, so that neither has a size limit after deployment and payments don't pay for one. Events are the only list. Check single entries with `get_budget(department, token)` and `is_recipient_allowed(recipient)`. Config, members and asset policies can also be read with `get_config`, `get_members`, `get_policy_assets` and `get_asset_policy`.
+
+RPC nodes only keep recent events (about 7 days on the public testnet RPC). An indexer that starts later than that must backfill from an archive source that covers the deployment ledger. The views alone cannot reveal budgets or recipients it doesn't already know about. Treasuries deployed from code without this event need the constructor arguments from their deploy transaction instead.
+
+The network allows 16,384 bytes of events per transaction, counted over all events, so splitting the state over several events would not help. The constructor therefore accepts at most 60 approval tiers over all assets, 20 budgets and 20 recipients, on top of the usual 50 members and 20 assets. It fails with `InitTooLarge` (114) above that. Add the rest through governance after deployment. The largest setup produces a 15,596-byte event; a contract that deploys treasuries should keep its own events in that transaction small.
 
 ### Indexer rules
 
@@ -82,6 +97,7 @@ Executing a payment emits `payment_executed`, then the token's own `transfer` ev
 | 111 | `InvalidMember` | The treasury cannot be its own member |
 | 112 | `InvalidDelay` | Governance delay > 30 days, or not shorter than `max_proposal_ttl` |
 | 113 | `NoIndependentExecutor` | Independent execution on, but no executor could run every proposal without approving it |
+| 114 | `InitTooLarge` | Constructor got more than 60 tiers in total, 20 budgets or 20 allowlisted recipients |
 | 200 | `Unauthorized` | Caller lacks the required role |
 | 300 | `ProposalNotFound` | |
 | 301 | `ProposalNotPending` | Already executed or cancelled |

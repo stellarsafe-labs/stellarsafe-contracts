@@ -1,11 +1,17 @@
 extern crate std;
 
-use soroban_sdk::{testutils::Address as _, vec, Address, Env, Map};
+use soroban_sdk::{
+    testutils::{Address as _, Events as _},
+    vec,
+    xdr::{AccountId, PublicKey, ScAddress, Uint256},
+    Address, Env, Event as _, Map, TryFromVal, Vec,
+};
 
 use super::setup::*;
 use crate::{
-    ApprovalTier, AssetPolicy, Budget, BudgetInit, InitConfig, Period, ProposalStatus, Treasury,
-    ALL_ROLES, ROLE_APPROVER, ROLE_EXECUTOR, ROLE_PROPOSER,
+    events::TreasuryInitialized, ApprovalTier, AssetPolicy, Budget, BudgetInit, Config, InitConfig,
+    Period, ProposalStatus, Treasury, TreasuryClient, ALL_ROLES, MAX_ASSETS, MAX_INIT_ALLOWLIST,
+    MAX_INIT_BUDGETS, MAX_INIT_TIERS, MAX_MEMBERS, ROLE_APPROVER, ROLE_EXECUTOR, ROLE_PROPOSER,
 };
 
 fn minimal(env: &Env) -> (InitConfig, Address) {
@@ -220,4 +226,161 @@ fn proposal_status_enum_is_stable() {
     assert_eq!(ProposalStatus::Executed as u32, 1);
     assert_eq!(ProposalStatus::Cancelled as u32, 2);
     assert_eq!(ProposalStatus::Expired as u32, 3);
+}
+
+/// Account addresses are 4 bytes longer in XDR than contract addresses.
+fn account(env: &Env, n: u32) -> Address {
+    let mut key = [7u8; 32];
+    key[..4].copy_from_slice(&n.to_be_bytes());
+    let id = AccountId(PublicKey::PublicKeyTypeEd25519(Uint256(key)));
+    Address::try_from_val(env, &ScAddress::Account(id)).unwrap()
+}
+
+/// The largest setup the constructor accepts, with the widest encodings.
+fn largest(env: &Env) -> InitConfig {
+    let mut members = Map::new(env);
+    for i in 0..MAX_MEMBERS {
+        members.set(account(env, i), ALL_ROLES);
+    }
+    let mut asset_policies = Map::new(env);
+    let mut budgets = Vec::new(env);
+    let tiers_per_asset = MAX_INIT_TIERS / MAX_ASSETS;
+    assert_eq!(tiers_per_asset * MAX_ASSETS, MAX_INIT_TIERS);
+    for i in 0..MAX_ASSETS {
+        let mut tiers = Vec::new(env);
+        for t in 0..tiers_per_asset {
+            tiers.push_back(ApprovalTier {
+                min_amount: t as i128,
+                approvals: t + 1,
+            });
+        }
+        let policy = AssetPolicy {
+            max_amount: i128::MAX,
+            tiers,
+        };
+        asset_policies.set(account(env, 1_000 + i), policy);
+    }
+    for i in 0..MAX_INIT_BUDGETS {
+        budgets.push_back(BudgetInit {
+            department: i,
+            token: account(env, 1_000 + i % MAX_ASSETS),
+            budget: Budget {
+                limit: i128::MAX,
+                period: Period::Fixed(DAY),
+            },
+        });
+    }
+    let mut allowlist = Vec::new(env);
+    for i in 0..MAX_INIT_ALLOWLIST {
+        allowlist.push_back(account(env, 2_000 + i));
+    }
+    InitConfig {
+        members,
+        governance_threshold: 2,
+        governance_delay: DAY,
+        max_proposal_ttl: MAX_TTL,
+        allowlist_enabled: true,
+        allowlist,
+        asset_policies,
+        budgets,
+    }
+}
+
+fn initialized_event(init: &InitConfig) -> TreasuryInitialized {
+    TreasuryInitialized {
+        config: Config {
+            governance_threshold: init.governance_threshold,
+            governance_delay: init.governance_delay,
+            max_proposal_ttl: init.max_proposal_ttl,
+            allowlist_enabled: init.allowlist_enabled,
+            paused: false,
+            version: 0,
+        },
+        members: init.members.clone(),
+        asset_policies: init.asset_policies.clone(),
+        budgets: init.budgets.clone(),
+        allowlist: init.allowlist.clone(),
+    }
+}
+
+#[test]
+fn constructor_emits_the_full_starting_state() {
+    let env = Env::default();
+    let init = largest(&env);
+    let id = env.register(Treasury, (init.clone(),));
+    let event = initialized_event(&init);
+    // Exactly one event, so an indexer sees all of the state or none of it.
+    assert_eq!(env.events().all(), [event.to_xdr(&env, &id)]);
+
+    // What the event says is what the contract stored.
+    let client = TreasuryClient::new(&env, &id);
+    assert_eq!(client.get_config(), event.config);
+    assert_eq!(client.get_members(), event.members);
+    assert_eq!(client.get_policy_assets(), event.asset_policies.keys());
+    for (token, policy) in event.asset_policies.iter() {
+        assert_eq!(client.get_asset_policy(&token), Some(policy));
+        assert_eq!(client.get_payment_timelock(&token), None);
+    }
+    for b in event.budgets.iter() {
+        let status = client.get_budget(&b.department, &b.token).unwrap();
+        assert_eq!(
+            (status.limit, status.period),
+            (b.budget.limit, b.budget.period)
+        );
+    }
+    for recipient in event.allowlist.iter() {
+        assert!(client.is_recipient_allowed(&recipient));
+    }
+    assert!(!client.independent_executor());
+}
+
+#[test]
+fn repeated_initial_budget_uses_the_last_entry() {
+    let env = Env::default();
+    let (mut init, _) = minimal(&env);
+    let mut again = init.budgets.get(0).unwrap();
+    again.budget.limit += 1;
+    init.budgets.push_back(again.clone());
+    let id = env.register(Treasury, (init.clone(),));
+    let event = initialized_event(&init);
+    assert_eq!(env.events().all(), [event.to_xdr(&env, &id)]);
+    let status = TreasuryClient::new(&env, &id)
+        .get_budget(&again.department, &again.token)
+        .unwrap();
+    assert_eq!(status.limit, again.budget.limit);
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #114)")]
+fn rejects_too_many_initial_tiers() {
+    let env = Env::default();
+    let mut init = largest(&env);
+    let (token, mut policy) = init.asset_policies.iter().next().unwrap();
+    let last = policy.tiers.last().unwrap();
+    policy.tiers.push_back(ApprovalTier {
+        min_amount: last.min_amount + 1,
+        approvals: last.approvals,
+    });
+    init.asset_policies.set(token, policy);
+    env.register(Treasury, (init,));
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #114)")]
+fn rejects_too_many_initial_budgets() {
+    let env = Env::default();
+    let mut init = largest(&env);
+    let mut extra = init.budgets.get(0).unwrap();
+    extra.department = 99;
+    init.budgets.push_back(extra);
+    env.register(Treasury, (init,));
+}
+
+#[test]
+#[should_panic(expected = "Error(Contract, #114)")]
+fn rejects_too_many_initial_recipients() {
+    let env = Env::default();
+    let mut init = largest(&env);
+    init.allowlist.push_back(account(&env, 3_000));
+    env.register(Treasury, (init,));
 }
