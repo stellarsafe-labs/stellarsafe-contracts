@@ -52,6 +52,8 @@ jobs:
           size=$(wc -c < target/wasm32v1-none/release/stellarsafe_treasury.wasm)
           echo "wasm size: $size bytes"
           test "$size" -le 131072
+      - name: Interface matches spec/treasury.json
+        run: ./scripts/spec.sh --check
       - name: Wasm tests (mainnet resource limits)
         run: cargo test -p stellarsafe-treasury --features wasm-tests --test wasm
       - name: Clippy with all features

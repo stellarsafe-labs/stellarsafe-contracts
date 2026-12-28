@@ -1,4 +1,4 @@
-.PHONY: all build test test-wasm lint fmt check clean size fuzz rehearse
+.PHONY: all build test test-wasm lint fmt check clean size spec spec-check fuzz rehearse
 
 WASM := target/wasm32v1-none/release/stellarsafe_treasury.wasm
 MAX_WASM_BYTES := 131072
@@ -17,7 +17,8 @@ test:
 test-wasm: build
 	cargo test -p stellarsafe-treasury --features wasm-tests --test wasm
 
-lint:
+## Builds first: with all features on, clippy compiles tests that import the Wasm.
+lint: build
 	cargo fmt --all -- --check
 	cargo clippy --workspace --all-targets --all-features -- -D warnings
 
@@ -29,7 +30,15 @@ size: build
 	@size=$$(wc -c < $(WASM)); echo "wasm size: $$size bytes (limit $(MAX_WASM_BYTES))"; \
 	  test $$size -le $(MAX_WASM_BYTES)
 
-check: lint test test-wasm size
+## Regenerate the interface snapshot after an intended interface change (needs jq).
+spec: build
+	./scripts/spec.sh
+
+## Fail if the built Wasm's interface differs from spec/treasury.json.
+spec-check: build
+	./scripts/spec.sh --check
+
+check: lint test test-wasm size spec-check
 
 clean:
 	cargo clean
