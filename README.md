@@ -199,7 +199,8 @@ make test        # 129 native tests, incl. the model-based fuzz test
 make build       # stellar contract build -> target/wasm32v1-none/release/stellarsafe_treasury.wasm
 make test-wasm   # tests against the compiled Wasm, metered against mainnet limits
 make lint        # rustfmt + clippy -D warnings
-make check       # everything above + Wasm size check (<= 128 KiB)
+make spec        # regenerate spec/treasury.json after an intended interface change (needs jq)
+make check       # lint, all tests, Wasm size check (<= 128 KiB) and interface check
 make fuzz        # long model-based run (PROPTEST_CASES=2000)
 make rehearse CONTRACT=C...   # upgrade + migrate a snapshot of a live treasury (see below)
 ```
@@ -272,6 +273,7 @@ contracts/treasury/
   src/test/         native test suite
   tests/wasm.rs     tests against the compiled Wasm (feature `wasm-tests`)
   src/test/model.rs reference model + property-based fuzz test
+spec/treasury.json  the contract interface, generated from the Wasm; CI checks it
 docs/               threat model, integration guide
 scripts/            testnet deployment, build verification
 .github/workflows/  CI (lint, tests, wasm, nightly fuzz, audit) and reproducible releases

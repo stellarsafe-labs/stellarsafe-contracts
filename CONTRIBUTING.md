@@ -19,6 +19,20 @@ make check                           # lint, tests, wasm build, wasm tests, size
 5. **Fail closed.** If configuration is missing, the call must be rejected.
 6. `make lint` must pass with no warnings.
 
+### Changing the interface
+
+[`spec/treasury.json`](spec/treasury.json) is the contract's interface: every function, type, error and event, generated from the built Wasm. The SDK, API and web repos build against it. CI fails when the Wasm's interface differs from it, and shows the diff.
+
+If your change is meant to alter the interface:
+
+1. Run `make spec` and commit the new snapshot in the same PR.
+2. Say in the PR description whether it is breaking: anything renamed, removed, renumbered or reordered, or a changed argument, field or type.
+3. Update `docs/INTEGRATION.md` and `CHANGELOG.md`.
+
+Doc comments are part of the spec because they end up in generated clients, so editing one on a public item also needs `make spec`. If you did not intend to change the interface, fix the code rather than the snapshot.
+
+The snapshot does not cover role values, limits (`MAX_*`) or behaviour. Treat those as interface too.
+
 ## Finding an issue
 
 Every open issue has acceptance criteria, pointers to the files involved, and two kinds of label:
@@ -50,6 +64,7 @@ Wave difficulty maps to the issue labels: `difficulty: easy` is Trivial, `diffic
 - [ ] `make check` passes locally (lint, native tests, Wasm build and tests, size)
 - [ ] New behaviour is covered by tests; bug fixes include a test that failed before
 - [ ] ABI rules above are respected (error codes, events, `Action` order)
+- [ ] Interface changes include an updated `spec/treasury.json` (`make spec`)
 - [ ] Docs updated: README interface tables, [docs/INTEGRATION.md](docs/INTEGRATION.md), and [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for security-relevant changes
 - [ ] Storage layout changes follow [docs/UPGRADING.md](docs/UPGRADING.md)
 - [ ] `CHANGELOG.md` entry under *Unreleased*

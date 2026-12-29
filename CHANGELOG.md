@@ -3,6 +3,7 @@
 ## [0.1.0] - Unreleased
 
 ### Added
+- `spec/treasury.json`: a snapshot of the contract interface for the SDK, API and web repos. `make spec` regenerates it; CI and `make check` fail when the built Wasm differs from it.
 - `treasury_initialized` event: the constructor emits the full starting state (config, members, asset policies, budgets, allowlist), so indexers can rebuild a treasury from events. To keep it within the network's event size limit, the constructor accepts at most 60 tiers in total, 20 budgets and 20 recipients; error `InitTooLarge` (114).
 - `Period::CalendarQuarter`: department budgets that reset at the start of each UTC calendar quarter.
 - `prune_proposals(ids)`: anyone can delete proposals closed for at least 30 days (`PROPOSAL_RETENTION`); `proposal_pruned` event; error `ProposalNotPrunable` (308).
@@ -26,6 +27,7 @@
 - Native and Wasm test suites; CI; testnet deploy script; threat model.
 
 ### Changed
+- `make lint` builds the Wasm first, so `make check` works in a fresh clone and never lints against a stale build.
 - Build with soroban-sdk 30.1.0 and stellar-cli 30.1.0 (testnet and mainnet run protocol 30). Contract interface unchanged; stellar-cli 30.0 or newer is now required to build.
 - Upgrade rehearsal loads the treasury's current Wasm itself, because `stellar snapshot create` can omit it, and stops with a clear error if the snapshot lacks the contract.
 - Testnet demo funds the treasury through `deposit()` as well as a mint.

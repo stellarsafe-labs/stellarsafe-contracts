@@ -1,0 +1,2002 @@
+[
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ApprovalRevoked",
+      "prefix_topics": [
+        "approval_revoked"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "approver",
+          "type": "address",
+          "location": "topic_list"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ConfigUpdated",
+      "prefix_topics": [
+        "config_updated"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "version",
+          "type": "u32",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "action",
+          "type": {
+            "udt": {
+              "name": "Action"
+            }
+          },
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Deposited",
+      "prefix_topics": [
+        "deposited"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "from",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Paused",
+      "prefix_topics": [
+        "paused"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "by",
+          "type": "address",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "PaymentExecuted",
+      "prefix_topics": [
+        "payment_executed"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "department",
+          "type": "u32",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "window",
+          "type": "u64",
+          "location": "data"
+        },
+        {
+          "doc": "Total spent by the department in `window` including this payment.",
+          "name": "window_spent",
+          "type": "i128",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ProposalApproved",
+      "prefix_topics": [
+        "proposal_approved"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "approver",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "Approvals that count after this one.",
+          "name": "approvals",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ProposalCancelled",
+      "prefix_topics": [
+        "proposal_cancelled"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "by",
+          "type": "address",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ProposalCreated",
+      "prefix_topics": [
+        "proposal_created"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "proposer",
+          "type": "address",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "action",
+          "type": {
+            "udt": {
+              "name": "Action"
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "expires_at",
+          "type": "u64",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "config_version",
+          "type": "u32",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "metadata_hash",
+          "type": {
+            "option": {
+              "value_type": {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            }
+          },
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ProposalExecuted",
+      "prefix_topics": [
+        "proposal_executed"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "executor",
+          "type": "address",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "A closed proposal was deleted from storage. Its history stays in events.",
+      "lib": "",
+      "name": "ProposalPruned",
+      "prefix_topics": [
+        "proposal_pruned"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "A timelocked proposal (governance, or a payment covered by its token's\\n`PaymentTimelock`) reached its required approvals; it can execute at\\n`ready_at`.",
+      "lib": "",
+      "name": "ProposalReady",
+      "prefix_topics": [
+        "proposal_ready"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64",
+          "location": "topic_list"
+        },
+        {
+          "doc": "",
+          "name": "ready_at",
+          "type": "u64",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "Stored data was converted to a new layout after an upgrade.",
+      "lib": "",
+      "name": "StorageMigrated",
+      "prefix_topics": [
+        "storage_migrated"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "from",
+          "type": "u32",
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "u32",
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "event_v0": {
+      "doc": "The complete starting state, emitted once by the constructor. Together with\\nthe `config_updated` events that follow, it lets an indexer rebuild the\\ntreasury's configuration from chain alone. Payment timelocks and\\nindependent execution always start unset, so they are not included.",
+      "lib": "",
+      "name": "TreasuryInitialized",
+      "prefix_topics": [
+        "treasury_initialized"
+      ],
+      "params": [
+        {
+          "doc": "",
+          "name": "config",
+          "type": {
+            "udt": {
+              "name": "Config"
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "member -> role bitmask",
+          "name": "members",
+          "type": {
+            "map": {
+              "key_type": "address",
+              "value_type": "u32"
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "asset_policies",
+          "type": {
+            "map": {
+              "key_type": "address",
+              "value_type": {
+                "udt": {
+                  "name": "AssetPolicy"
+                }
+              }
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "In the order they were applied: if a (department, token) pair is\\nrepeated, the last entry wins.",
+          "name": "budgets",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "BudgetInit"
+                }
+              }
+            }
+          },
+          "location": "data"
+        },
+        {
+          "doc": "",
+          "name": "allowlist",
+          "type": {
+            "vec": {
+              "element_type": "address"
+            }
+          },
+          "location": "data"
+        }
+      ],
+      "data_format": "map"
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Deploy-time initialization. Running it in the constructor means the\\ncontract can never be observed (or front-run) in an uninitialized state.",
+      "name": "__constructor",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "init",
+          "type": {
+            "udt": {
+              "name": "InitConfig"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Approve a pending proposal. Returns the number of approvals that\\ncurrently count. Re-approving after a config change refreshes a stale\\napproval.",
+      "name": "approve",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "approver",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u32",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Cancel a pending (or expired) proposal. Allowed for:\\n* the proposer;\\n* guardians, as an emergency brake / timelock veto, on any proposal\\n**except** one that removes or changes the roles of a current\\nguardian. That way a rogue guardian can always be removed.",
+      "name": "cancel",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "contract_version",
+      "inputs": [],
+      "outputs": [
+        "string"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Deposit tokens and emit an indexable `deposited` event. Plain token\\ntransfers to the contract address also work; they just are not\\nannounced by this contract. Indexers must only trust deposits of\\ntokens they recognise, since any contract can claim to be a token.",
+      "name": "deposit",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Execute a fully approved proposal. Every policy is re-checked here;\\nthis is the only place funds leave the treasury.",
+      "name": "execute",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "executor",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "get_asset_policy",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "option": {
+            "value_type": {
+              "udt": {
+                "name": "AssetPolicy"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Budget and spend for the window containing the current ledger time.",
+      "name": "get_budget",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "department",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "option": {
+            "value_type": {
+              "udt": {
+                "name": "BudgetStatus"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "get_config",
+      "inputs": [],
+      "outputs": [
+        {
+          "udt": {
+            "name": "Config"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "get_members",
+      "inputs": [],
+      "outputs": [
+        {
+          "map": {
+            "key_type": "address",
+            "value_type": "u32"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Payment timelock of `token`, if any (`Action::SetPaymentTimelock`).",
+      "name": "get_payment_timelock",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "option": {
+            "value_type": {
+              "udt": {
+                "name": "PaymentTimelock"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "get_policy_assets",
+      "inputs": [],
+      "outputs": [
+        {
+          "vec": {
+            "element_type": "address"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "get_proposal",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "Proposal"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Live status of a proposal under the current config: how many\\napprovals count, how many are needed, and what (if anything) would\\nmake `execute` fail right now. Governance invariants and the\\nindependent-executor rule (which depends on who executes) are only\\nchecked by `execute` itself; simulate it for a definitive answer.",
+      "name": "get_proposal_state",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "udt": {
+                "name": "ProposalState"
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Proposals with ids in `start..start+limit` (limit 1..=50). Pruned\\nproposals are skipped.",
+      "name": "get_proposals",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "start",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "limit",
+          "type": "u32"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": {
+              "vec": {
+                "element_type": {
+                  "udt": {
+                    "name": "Proposal"
+                  }
+                }
+              }
+            },
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Role bitmask of `who`, or 0 if not a member.",
+      "name": "get_roles",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "who",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        "u32"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "True if a proposal cannot be executed by a member whose approval\\ncounts on it (`Action::SetIndependentExecutor`).",
+      "name": "independent_executor",
+      "inputs": [],
+      "outputs": [
+        "bool"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "",
+      "name": "is_recipient_allowed",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "recipient",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        "bool"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Bring stored data up to the layout this code uses, after an upgrade.\\nAnyone may call this; it only runs conversions built into the code\\ngovernance approved. Returns the current storage version. Does\\nnothing if the data is already current.",
+      "name": "migrate",
+      "inputs": [],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u32",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Guardians can halt all payment execution immediately. Unpausing\\nrequires a governance proposal (`Action::Unpause`). Governance keeps\\nworking while paused so a rogue guardian can be removed.",
+      "name": "pause",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "guardian",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Number of proposals ever created (ids are `0..count`).",
+      "name": "proposal_count",
+      "inputs": [],
+      "outputs": [
+        "u64"
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Create a proposal for any action. Returns the proposal id.\\n`ttl` is in seconds and must be in `1..=max_proposal_ttl`.",
+      "name": "propose",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "action",
+          "type": {
+            "udt": {
+              "name": "Action"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "ttl",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "metadata_hash",
+          "type": {
+            "option": {
+              "value_type": {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u64",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Convenience wrapper around [`Treasury::propose`] for payments.",
+      "name": "propose_payment",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "department",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "ttl",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "metadata_hash",
+          "type": {
+            "option": {
+              "value_type": {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u64",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Delete closed proposals from storage. Anyone may call this. Each id\\nmust belong to a proposal that was executed, cancelled or expired at\\nleast `PROPOSAL_RETENTION` (30 days) ago; otherwise nothing is pruned.\\nTakes 1..=50 ids and returns how many were pruned. Ids are never\\nreused, and the events keep the full history.",
+      "name": "prune_proposals",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "ids",
+          "type": {
+            "vec": {
+              "element_type": "u64"
+            }
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "u32",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Withdraw your approval from a pending proposal. Former members may\\nalso call this to clean up.",
+      "name": "revoke_approval",
+      "inputs": [
+        {
+          "doc": "",
+          "name": "approver",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        }
+      ],
+      "outputs": [
+        {
+          "result": {
+            "ok_type": "void",
+            "error_type": {
+              "udt": {
+                "name": "Error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "function_v0": {
+      "doc": "Layout version of the stored data. If it is lower than the code's\\n`STORAGE_VERSION`, call `migrate` before anything else.",
+      "name": "storage_version",
+      "inputs": [],
+      "outputs": [
+        "u32"
+      ]
+    }
+  },
+  {
+    "udt_enum_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "ProposalStatus",
+      "cases": [
+        {
+          "doc": "",
+          "name": "Pending",
+          "value": 0
+        },
+        {
+          "doc": "",
+          "name": "Executed",
+          "value": 1
+        },
+        {
+          "doc": "",
+          "name": "Cancelled",
+          "value": 2
+        },
+        {
+          "doc": "Never stored: reported by views once a pending proposal passes `expires_at`.",
+          "name": "Expired",
+          "value": 3
+        }
+      ]
+    }
+  },
+  {
+    "udt_error_enum_v0": {
+      "doc": "Every failure the treasury can return. Codes are stable and part of the\\npublic ABI: SDKs and frontends map them to user-facing messages, so never\\nrenumber an existing variant.",
+      "lib": "",
+      "name": "Error",
+      "cases": [
+        {
+          "doc": "A member was given an empty or unknown role bitmask.",
+          "name": "InvalidRoles",
+          "value": 100
+        },
+        {
+          "doc": "The treasury must keep between 1 and `MAX_MEMBERS` members.",
+          "name": "InvalidMemberCount",
+          "value": 101
+        },
+        {
+          "doc": "At least one member must hold each of PROPOSER, APPROVER and EXECUTOR.",
+          "name": "MissingRequiredRole",
+          "value": 102
+        },
+        {
+          "doc": "A threshold is 0 or larger than the number of approvers.",
+          "name": "InvalidThreshold",
+          "value": 103
+        },
+        {
+          "doc": "Proposal TTL bounds are out of range.",
+          "name": "InvalidTtl",
+          "value": 104
+        },
+        {
+          "doc": "Asset policy is malformed (tiers unsorted, zero caps, ...).",
+          "name": "InvalidPolicy",
+          "value": 105
+        },
+        {
+          "doc": "Budget is malformed (non-positive limit, bad period).",
+          "name": "InvalidBudget",
+          "value": 106
+        },
+        {
+          "doc": "More than `MAX_ASSETS` assets would have a policy.",
+          "name": "TooManyAssets",
+          "value": 107
+        },
+        {
+          "doc": "Tried to add an address that is already a member.",
+          "name": "MemberExists",
+          "value": 108
+        },
+        {
+          "doc": "Tried to modify or remove an address that is not a member.",
+          "name": "MemberNotFound",
+          "value": 109
+        },
+        {
+          "doc": "Tried to remove a policy or budget that does not exist.",
+          "name": "NotConfigured",
+          "value": 110
+        },
+        {
+          "doc": "The treasury contract itself cannot be a member.",
+          "name": "InvalidMember",
+          "value": 111
+        },
+        {
+          "doc": "Governance delay is above `MAX_GOVERNANCE_DELAY` or not shorter than\\n`max_proposal_ttl` (proposals would expire before they could run).",
+          "name": "InvalidDelay",
+          "value": 112
+        },
+        {
+          "doc": "With independent execution on, every executor would be needed as an\\napprover to reach the governance threshold or an approval tier.",
+          "name": "NoIndependentExecutor",
+          "value": 113
+        },
+        {
+          "doc": "The constructor was given more than `MAX_INIT_TIERS` approval tiers\\n(over all assets), `MAX_INIT_BUDGETS` budgets or `MAX_INIT_ALLOWLIST`\\nrecipients. Deploy with fewer and add the rest through governance.",
+          "name": "InitTooLarge",
+          "value": 114
+        },
+        {
+          "doc": "Caller is not a member or lacks the role needed for this call.",
+          "name": "Unauthorized",
+          "value": 200
+        },
+        {
+          "doc": "",
+          "name": "ProposalNotFound",
+          "value": 300
+        },
+        {
+          "doc": "Proposal was already executed or cancelled.",
+          "name": "ProposalNotPending",
+          "value": 301
+        },
+        {
+          "doc": "",
+          "name": "ProposalExpired",
+          "value": 302
+        },
+        {
+          "doc": "Caller already holds a valid approval on this proposal.",
+          "name": "AlreadyApproved",
+          "value": 303
+        },
+        {
+          "doc": "Caller has no approval to revoke.",
+          "name": "NotApproved",
+          "value": 304
+        },
+        {
+          "doc": "",
+          "name": "InsufficientApprovals",
+          "value": 305
+        },
+        {
+          "doc": "Pagination limit out of range.",
+          "name": "InvalidPagination",
+          "value": 306
+        },
+        {
+          "doc": "Governance proposal is approved but its timelock has not ended.",
+          "name": "TimelockActive",
+          "value": 307
+        },
+        {
+          "doc": "Proposal is still open, or closed less than `PROPOSAL_RETENTION` ago.",
+          "name": "ProposalNotPrunable",
+          "value": 308
+        },
+        {
+          "doc": "Independent execution is on and the executor's own approval counts\\non this proposal. Another executor must run it.",
+          "name": "ExecutorApproved",
+          "value": 309
+        },
+        {
+          "doc": "The governance timelock would end at or after the proposal expires,\\nso the proposal could never execute. Propose it again with a longer TTL.",
+          "name": "TimelockOutlivesProposal",
+          "value": 310
+        },
+        {
+          "doc": "",
+          "name": "InvalidAmount",
+          "value": 400
+        },
+        {
+          "doc": "No asset policy exists for this token (fail-closed).",
+          "name": "AssetNotAllowed",
+          "value": 401
+        },
+        {
+          "doc": "Amount is above the asset's per-payment cap.",
+          "name": "AmountExceedsCap",
+          "value": 402
+        },
+        {
+          "doc": "Recipient is not on the allowlist while the allowlist is enforced.",
+          "name": "RecipientNotAllowed",
+          "value": 403
+        },
+        {
+          "doc": "No budget exists for this department and token (fail-closed).",
+          "name": "BudgetNotFound",
+          "value": 404
+        },
+        {
+          "doc": "Payment would exceed the department's budget for the current period.",
+          "name": "BudgetExceeded",
+          "value": 405
+        },
+        {
+          "doc": "Payments are paused by a guardian.",
+          "name": "Paused",
+          "value": 406
+        },
+        {
+          "doc": "The treasury cannot pay itself.",
+          "name": "InvalidRecipient",
+          "value": 407
+        },
+        {
+          "doc": "",
+          "name": "Overflow",
+          "value": 500
+        },
+        {
+          "doc": "The contract was upgraded and its storage has not been migrated yet.\\nAnyone can call `migrate` to fix this.",
+          "name": "MigrationRequired",
+          "value": 600
+        },
+        {
+          "doc": "Stored data uses a newer layout than this code understands (the\\ncontract was downgraded), so it cannot be migrated.",
+          "name": "UnsupportedStorageVersion",
+          "value": 601
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Payments of at least `min_amount` need at least `approvals` approvals.",
+      "lib": "",
+      "name": "ApprovalTier",
+      "fields": [
+        {
+          "doc": "",
+          "name": "approvals",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "min_amount",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Rules for paying out one token. A token without a policy cannot be spent.",
+      "lib": "",
+      "name": "AssetPolicy",
+      "fields": [
+        {
+          "doc": "Hard cap for a single payment, in the token's base units.",
+          "name": "max_amount",
+          "type": "i128"
+        },
+        {
+          "doc": "Sorted by `min_amount` (strictly increasing, first tier starts at 0),\\nwith non-decreasing `approvals`. The highest matching tier applies.",
+          "name": "tiers",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "ApprovalTier"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Spending limit for one (department, token) pair.",
+      "lib": "",
+      "name": "Budget",
+      "fields": [
+        {
+          "doc": "",
+          "name": "limit",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "period",
+          "type": {
+            "udt": {
+              "name": "Period"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "BudgetInit",
+      "fields": [
+        {
+          "doc": "",
+          "name": "budget",
+          "type": {
+            "udt": {
+              "name": "Budget"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "department",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Read-only summary of a budget in the current window.",
+      "lib": "",
+      "name": "BudgetStatus",
+      "fields": [
+        {
+          "doc": "",
+          "name": "limit",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "period",
+          "type": {
+            "udt": {
+              "name": "Period"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "remaining",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "spent",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "window",
+          "type": "u64"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Global configuration held in instance storage.",
+      "lib": "",
+      "name": "Config",
+      "fields": [
+        {
+          "doc": "",
+          "name": "allowlist_enabled",
+          "type": "bool"
+        },
+        {
+          "doc": "Seconds a governance proposal must wait after reaching the threshold.",
+          "name": "governance_delay",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "governance_threshold",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "max_proposal_ttl",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "paused",
+          "type": "bool"
+        },
+        {
+          "doc": "Bumped by every executed governance action. Invalidates approvals on\\npending *governance* proposals (payments use per-token epochs).",
+          "name": "version",
+          "type": "u32"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Constructor arguments.",
+      "lib": "",
+      "name": "InitConfig",
+      "fields": [
+        {
+          "doc": "",
+          "name": "allowlist",
+          "type": {
+            "vec": {
+              "element_type": "address"
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "allowlist_enabled",
+          "type": "bool"
+        },
+        {
+          "doc": "",
+          "name": "asset_policies",
+          "type": {
+            "map": {
+              "key_type": "address",
+              "value_type": {
+                "udt": {
+                  "name": "AssetPolicy"
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "budgets",
+          "type": {
+            "vec": {
+              "element_type": {
+                "udt": {
+                  "name": "BudgetInit"
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "governance_delay",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "governance_threshold",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "max_proposal_ttl",
+          "type": "u64"
+        },
+        {
+          "doc": "member -> role bitmask",
+          "name": "members",
+          "type": {
+            "map": {
+              "key_type": "address",
+              "value_type": "u32"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Payment",
+      "fields": [
+        {
+          "doc": "",
+          "name": "amount",
+          "type": "i128"
+        },
+        {
+          "doc": "",
+          "name": "department",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "doc": "",
+          "name": "token",
+          "type": "address"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Optional timelock for large payments in one token. Payments of at least\\n`delay_from` wait `delay` seconds after reaching their required approvals\\nbefore they can execute; guardians can veto them in that time. Smaller\\npayments are not delayed. Stored apart from `AssetPolicy`, so adding it\\nneeded no storage migration.",
+      "lib": "",
+      "name": "PaymentTimelock",
+      "fields": [
+        {
+          "doc": "Seconds to wait, `1..=MAX_PAYMENT_DELAY` and below `max_proposal_ttl`.",
+          "name": "delay",
+          "type": "u64"
+        },
+        {
+          "doc": "Smallest delayed amount, in the token's base units (must be > 0).",
+          "name": "delay_from",
+          "type": "i128"
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "",
+      "lib": "",
+      "name": "Proposal",
+      "fields": [
+        {
+          "doc": "",
+          "name": "action",
+          "type": {
+            "udt": {
+              "name": "Action"
+            }
+          }
+        },
+        {
+          "doc": "approver -> approval epoch the approval was given under. Only\\napprovals from the current epoch by current approvers count.\\n\\n* Payments use the epoch of their token, which changes when that\\ntoken's asset policy or any of its budgets changes.\\n* Governance proposals use `Config::version`, which changes on every\\nexecuted governance action.",
+          "name": "approvals",
+          "type": {
+            "map": {
+              "key_type": "address",
+              "value_type": "u32"
+            }
+          }
+        },
+        {
+          "doc": "Timestamp of execution or cancellation (0 while pending).",
+          "name": "closed_at",
+          "type": "u64"
+        },
+        {
+          "doc": "Approval epoch when the proposal was created (informational).",
+          "name": "config_version",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "created_at",
+          "type": "u64"
+        },
+        {
+          "doc": "Approvals and execution must happen strictly before this timestamp.",
+          "name": "expires_at",
+          "type": "u64"
+        },
+        {
+          "doc": "",
+          "name": "id",
+          "type": "u64"
+        },
+        {
+          "doc": "Optional hash committing to off-chain metadata (description, invoice, ...).",
+          "name": "metadata_hash",
+          "type": {
+            "option": {
+              "value_type": {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            }
+          }
+        },
+        {
+          "doc": "",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "doc": "Earliest execution time, set when the proposal reaches its required\\napprovals: `now + governance_delay` for governance, `now + delay` for\\npayments covered by their token's `PaymentTimelock` (otherwise\\n`None`). Cleared when approvals drop below the requirement again.",
+          "name": "ready_at",
+          "type": {
+            "option": {
+              "value_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "Epoch `ready_at` was computed under; a stale `ready_at` is ignored.",
+          "name": "ready_epoch",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "status",
+          "type": {
+            "udt": {
+              "name": "ProposalStatus"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_struct_v0": {
+      "doc": "Live view of a proposal evaluated against the current config.",
+      "lib": "",
+      "name": "ProposalState",
+      "fields": [
+        {
+          "doc": "Approvals that currently count.",
+          "name": "approvals",
+          "type": "u32"
+        },
+        {
+          "doc": "`None` if the proposal could be executed right now, otherwise the\\nerror code `execute` would fail with.",
+          "name": "blocked_by",
+          "type": {
+            "option": {
+              "value_type": "u32"
+            }
+          }
+        },
+        {
+          "doc": "When the timelock ends, for governance and timelocked payments (if\\nthe required approvals were reached in the current epoch).",
+          "name": "ready_at",
+          "type": {
+            "option": {
+              "value_type": "u64"
+            }
+          }
+        },
+        {
+          "doc": "Approvals required under the current policy (0 if a policy check fails).",
+          "name": "required",
+          "type": "u32"
+        },
+        {
+          "doc": "",
+          "name": "status",
+          "type": {
+            "udt": {
+              "name": "ProposalStatus"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_union_v0": {
+      "doc": "Everything a proposal can do. Payments use the asset policy's approval\\ntiers; every other action needs `governance_threshold` approvals and then\\nwaits out `governance_delay` before it can execute.\\n\\nAppend new variants at the end only: the discriminant order is ABI.",
+      "lib": "",
+      "name": "Action",
+      "cases": [
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "Payment",
+            "type": [
+              {
+                "udt": {
+                  "name": "Payment"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "AddMember",
+            "type": [
+              "address",
+              "u32"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "UpdateMember",
+            "type": [
+              "address",
+              "u32"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "RemoveMember",
+            "type": [
+              "address"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "SetGovernanceThreshold",
+            "type": [
+              "u32"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "SetMaxProposalTtl",
+            "type": [
+              "u64"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "SetAssetPolicy",
+            "type": [
+              "address",
+              {
+                "udt": {
+                  "name": "AssetPolicy"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "RemoveAssetPolicy",
+            "type": [
+              "address"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "(department, token, budget)",
+            "name": "SetBudget",
+            "type": [
+              "u32",
+              "address",
+              {
+                "udt": {
+                  "name": "Budget"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "(department, token)",
+            "name": "RemoveBudget",
+            "type": [
+              "u32",
+              "address"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "SetAllowlistEnabled",
+            "type": [
+              "bool"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "",
+            "name": "SetRecipientAllowed",
+            "type": [
+              "address",
+              "bool"
+            ]
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "",
+            "name": "Unpause"
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Replace the contract code. Storage is preserved.",
+            "name": "Upgrade",
+            "type": [
+              {
+                "bytes_n": {
+                  "n": 32
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Timelock in seconds between reaching the governance threshold and\\nbeing able to execute. Changing it is itself subject to the current delay.",
+            "name": "SetGovernanceDelay",
+            "type": [
+              "u64"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "When on, a proposal cannot be executed by a member whose approval\\ncounts on it, so no single key can both approve and execute.",
+            "name": "SetIndependentExecutor",
+            "type": [
+              "bool"
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Set the payment timelock of a token. Like other changes to a token's\\nrules, this resets approvals on pending payments in that token.",
+            "name": "SetPaymentTimelock",
+            "type": [
+              "address",
+              {
+                "udt": {
+                  "name": "PaymentTimelock"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Remove a token's payment timelock (also resets its approvals).",
+            "name": "RemovePaymentTimelock",
+            "type": [
+              "address"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "udt_union_v0": {
+      "doc": "Accounting period for department budgets. All periods are UTC and derived\\npurely from the ledger timestamp, so they are deterministic on-chain.",
+      "lib": "",
+      "name": "Period",
+      "cases": [
+        {
+          "void_v0": {
+            "doc": "Calendar month in UTC (e.g. 2026-10-01T00:00:00Z .. 2026-11-01T00:00:00Z).",
+            "name": "CalendarMonth"
+          }
+        },
+        {
+          "tuple_v0": {
+            "doc": "Consecutive windows of this many seconds, aligned to the Unix epoch.\\n`86400` gives UTC days; `604800` gives weeks starting Thursday 00:00 UTC.",
+            "name": "Fixed",
+            "type": [
+              "u64"
+            ]
+          }
+        },
+        {
+          "void_v0": {
+            "doc": "Calendar quarter in UTC: January, April, July and October 1st 00:00:00Z\\nstart a new window (e.g. 2026-10-01T00:00:00Z .. 2027-01-01T00:00:00Z).\\nAppended last: variant order is part of the ABI.",
+            "name": "CalendarQuarter"
+          }
+        }
+      ]
+    }
+  }
+]
