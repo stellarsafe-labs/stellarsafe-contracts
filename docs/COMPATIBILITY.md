@@ -8,13 +8,14 @@ A row is marked compatible only after that version has been tested against a tre
 
 | Contract | SDK | API | Web |
 |----------|-----|-----|-----|
-| [0.1.0-rc.1](https://github.com/stellarsafe-labs/stellarsafe-contracts/releases/tag/v0.1.0-rc.1) (pre-release) | none yet | none yet | none yet |
+| [0.1.0-rc.1](https://github.com/stellarsafe-labs/stellarsafe-contracts/releases/tag/v0.1.0-rc.1) (pre-release) | `main` at [`618343e`](https://github.com/stellarsafe-labs/stellarsafe-sdk/commit/618343eb0514d4a6844f47d8706e90028042d3be) (not on npm yet) | none yet | none yet |
 
-**No published SDK, API or web version works with this contract yet.** Each was built against a different interface. Checked on 2026-12-28, by reading the code on each `main` branch:
+**The SDK's `main` branch works with `v0.1.0-rc.1`.** It pins that release in [`contract.lock.json`](https://github.com/stellarsafe-labs/stellarsafe-sdk/blob/main/contract.lock.json), and its end-to-end tests against testnet [pass in CI](https://github.com/stellarsafe-labs/stellarsafe-sdk/actions/runs/52545918854) (2026-12-29). The SDK is not on npm yet, so build it from source.
+
+**The API and web repos don't work with this contract yet.** Each was built against a different interface. Checked on 2026-12-28, by reading the code on each `main` branch:
 
 | Repo | Commit | Main differences from this contract |
 |------|--------|-------------------------------------|
-| [stellarsafe-sdk](https://github.com/stellarsafe-labs/stellarsafe-sdk) 0.1.0 | `8b57498` | Calls `get_policy`, which does not exist. Sends departments as symbols instead of `u32`. Expects a `"stellarsafe"` namespace as the first event topic, and events such as `member_added` and `policy_updated` |
 | [stellarsafe-api](https://github.com/stellarsafe-labs/stellarsafe-api) 0.1.0 | `0514859` | Indexes other event names (`init`, `mem_add`, `proposed`, `executed`, ...). Reads departments as symbols and expects a single policy per treasury |
 | [stellarsafe-web](https://github.com/stellarsafe-labs/stellarsafe-web) 0.1.0 | `847359c` | Calls `get_policy`, `get_period_spend`, `execute_payment` and `cancel_payment`, which do not exist |
 
