@@ -3,6 +3,7 @@
 ## [0.1.0] - Unreleased
 
 ### Added
+- `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), and a README overview of the four StellarSafe repos.
 - Releases also attach the contract interface (`stellarsafe_treasury.spec.json`). Tags with a suffix become pre-releases, and a tag must match the version in `Cargo.toml`.
 - `docs/COMPATIBILITY.md` (client versions, pinning, breaking-change rules) and `docs/VERIFYING.md`.
 - `spec/treasury.json`: a snapshot of the contract interface for the SDK, API and web repos. `make spec` regenerates it; CI and `make check` fail when the built Wasm differs from it.

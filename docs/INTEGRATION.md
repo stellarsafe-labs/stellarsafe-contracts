@@ -31,6 +31,8 @@ The contract spec embedded in the Wasm describes every function, type, error and
 
 For governance proposals, `blocked_by` does not cover the invariant checks. It also can't apply the independent-executor rule, which depends on who executes. Simulate `execute` for a definitive answer. A pending governance proposal reports `TimelockOutlivesProposal` (310) once it is too late to collect approvals, because the timelock would end after the proposal expires.
 
+**Check the remaining budget before proposing.** `propose` only rejects a payment above the budget's whole limit. What has already been spent in the window is checked at execution, so a payment can be proposed and approved and then fail with `BudgetExceeded` (405). Compare the amount with `remaining` from `get_budget` first.
+
 **Metadata.** Store the proposal description off-chain, hash it with SHA-256, and pass the hash as `metadata_hash`. The UI can then prove the description shown matches what approvers signed.
 
 **Amounts** are `i128` in the token's base units. USDC and other Stellar classic assets use 7 decimals.
