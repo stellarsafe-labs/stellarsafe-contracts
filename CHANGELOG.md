@@ -32,7 +32,7 @@
 - `make lint` builds the Wasm first, so `make check` works in a fresh clone and never lints against a stale build.
 - Build with soroban-sdk 30.1.0 and stellar-cli 30.1.0 (testnet and mainnet run protocol 30). Contract interface unchanged; stellar-cli 30.0 or newer is now required to build.
 - Upgrade rehearsal loads the treasury's current Wasm itself, because `stellar snapshot create` can omit it, and stops with a clear error if the snapshot lacks the contract.
-- Testnet demo funds the treasury through `deposit()` as well as a mint.
+- Testnet demo funds the treasury through `deposit()` as well as a mint, and covers a quarterly budget and a payment timelock. `NETWORK=local` rehearses it on a local network.
 - `docs/UPGRADING.md`: storage versions, layout-change rules and the upgrade procedure. CONTRIBUTING: issue labels, Drips Wave workflow and PR checklist.
 - Split contract internals out of `lib.rs` into `proposals`, `payments`, `governance` and `migration` modules. No behavior change.
 - Threat model: documents the rogue-guardian re-pause outage and its bound.
