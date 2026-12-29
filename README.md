@@ -46,7 +46,7 @@ The two fit together. A StellarSafe member can itself be a smart account (for ex
 | [stellarsafe-api](https://github.com/stellarsafe-labs/stellarsafe-api) | Backend: indexes contract events, stores proposal descriptions, handles wallet sign-in and notifications. It cannot move funds |
 | [stellarsafe-web](https://github.com/stellarsafe-labs/stellarsafe-web) | Dashboard for managing treasuries in the browser |
 
-The SDK, API and web repos were built against older interfaces and don't work with this contract yet. [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) tracks which versions work together.
+The SDK's `main` branch works with contract release `v0.1.0-rc.1`; it is not on npm yet. The API and web repos were built against older interfaces and don't work with this contract yet. [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) tracks which versions work together.
 
 ## Contents
 
