@@ -8,9 +8,9 @@ A row is marked compatible only after that version has been tested against a tre
 
 | Contract | SDK | API | Web |
 |----------|-----|-----|-----|
-| [0.1.0-rc.1](https://github.com/stellarsafe-labs/stellarsafe-contracts/releases/tag/v0.1.0-rc.1) (pre-release) | `main` at [`618343e`](https://github.com/stellarsafe-labs/stellarsafe-sdk/commit/618343eb0514d4a6844f47d8706e90028042d3be) (not on npm yet) | none yet | none yet |
+| [0.1.0-rc.1](https://github.com/stellarsafe-labs/stellarsafe-contracts/releases/tag/v0.1.0-rc.1) (pre-release) | [0.2.0](https://www.npmjs.com/package/@stellarsafe/sdk/v/0.2.0) | none yet | none yet |
 
-**The SDK's `main` branch works with `v0.1.0-rc.1`.** It pins that release in [`contract.lock.json`](https://github.com/stellarsafe-labs/stellarsafe-sdk/blob/main/contract.lock.json), and its end-to-end tests against testnet [pass in CI](https://github.com/stellarsafe-labs/stellarsafe-sdk/actions/runs/52545918854) (2026-12-29). The SDK is not on npm yet, so build it from source.
+**SDK 0.2.0 works with `v0.1.0-rc.1`** and is on npm: `npm install @stellarsafe/sdk`. It pins that contract release in [`contract.lock.json`](https://github.com/stellarsafe-labs/stellarsafe-sdk/blob/v0.2.0/contract.lock.json), and its end-to-end tests against testnet [pass in CI](https://github.com/stellarsafe-labs/stellarsafe-sdk/actions/runs/52554923354) on the released commit (2026-12-29). SDK 0.1.0 was never published and used a different interface.
 
 **The API and web repos don't work with this contract yet.** Each was built against a different interface. Checked on 2026-12-28, by reading the code on each `main` branch:
 
