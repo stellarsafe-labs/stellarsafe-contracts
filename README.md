@@ -234,7 +234,7 @@ SOURCE=alice ./scripts/deploy-testnet.sh init.json
 
 The script refuses to target mainnet.
 
-To run the full end-to-end demo (fresh accounts, test asset, payments, rejections, timelock, veto, pause), run `./scripts/testnet-demo.sh`, or let the **Testnet demo** workflow do it. Results are written to [docs/TESTNET.md](docs/TESTNET.md).
+To run the full end-to-end demo (fresh accounts, test asset, payments, rejections, quarterly budget, governance and payment timelocks, veto, pause), run `./scripts/testnet-demo.sh`, or let the **Testnet demo** workflow do it. Results are written to [docs/TESTNET.md](docs/TESTNET.md).
 
 ## Upgrading a deployment
 
