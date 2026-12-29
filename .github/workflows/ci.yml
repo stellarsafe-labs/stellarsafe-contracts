@@ -92,7 +92,8 @@ jobs:
           tool: stellar-cli@${{ env.STELLAR_CLI_VERSION }}
       - name: Rehearse upgrade of the testnet demo treasury
         run: |
-          contract=$(grep -m1 -oE 'C[A-Z2-7]{55}' docs/TESTNET.md)
+          # The table row has the id twice (label and link): take the first.
+          contract=$(grep -oE 'C[A-Z2-7]{55}' docs/TESTNET.md | head -n 1)
           ./scripts/upgrade-rehearsal.sh "$contract"
 
   audit:
