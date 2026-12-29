@@ -8,7 +8,7 @@ A row is marked compatible only after that version has been tested against a tre
 
 | Contract | SDK | API | Web |
 |----------|-----|-----|-----|
-| 0.1.0 (not released yet) | none yet | none yet | none yet |
+| [0.1.0-rc.1](https://github.com/stellarsafe-labs/stellarsafe-contracts/releases/tag/v0.1.0-rc.1) (pre-release) | none yet | none yet | none yet |
 
 **No published SDK, API or web version works with this contract yet.** Each was built against a different interface. Checked on 2026-12-28, by reading the code on each `main` branch:
 
