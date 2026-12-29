@@ -46,7 +46,7 @@ The two fit together. A StellarSafe member can itself be a smart account (for ex
 - [Building and testing](#building-and-testing)
 - [Deploying to testnet](#deploying-to-testnet)
 - [Repository layout](#repository-layout)
-- Further docs: [Threat model](docs/THREAT_MODEL.md) · [Upgrading](docs/UPGRADING.md) · [Integration guide (SDK / indexer / frontend)](docs/INTEGRATION.md) · [Contributing](CONTRIBUTING.md)
+- Further docs: [Threat model](docs/THREAT_MODEL.md) · [Upgrading](docs/UPGRADING.md) · [Integration guide (SDK / indexer / frontend)](docs/INTEGRATION.md) · [Compatibility](docs/COMPATIBILITY.md) · [Verifying a build](docs/VERIFYING.md) · [Contributing](CONTRIBUTING.md)
 
 ## How it works
 
@@ -250,11 +250,13 @@ After the upgrade executes on-chain, call `migrate()` immediately. The full proc
 
 ## Verifying a deployment
 
-Releases are built from a pinned toolchain (`rust-toolchain.toml`, stellar-cli version in CI) and publish the Wasm's SHA-256. That hash is also the on-chain Wasm hash. Check that a deployed treasury runs a given commit with:
+Releases are built from a pinned toolchain (`rust-toolchain.toml`, stellar-cli version in CI) and publish the Wasm, its interface and their SHA-256 sums. The Wasm's hash is also its on-chain hash. Check that a deployed treasury runs a given commit with:
 
 ```sh
 NETWORK=testnet ./scripts/verify-build.sh C...CONTRACT_ID
 ```
+
+[docs/VERIFYING.md](docs/VERIFYING.md) covers checking release files and their build attestation.
 
 ## Repository layout
 

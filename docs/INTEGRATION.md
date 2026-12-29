@@ -4,14 +4,16 @@ This guide is for `stellarsafe-sdk`, `stellarsafe-api` (indexer) and `stellarsaf
 
 ## Generating typed bindings
 
+Generate them from a released Wasm, never from a local build or `main`:
+
 ```sh
-stellar contract build
+gh release download <tag> --repo stellarsafe-labs/stellarsafe-contracts --dir release
 stellar contract bindings typescript \
-  --wasm target/wasm32v1-none/release/stellarsafe_treasury.wasm \
+  --wasm release/stellarsafe_treasury.wasm \
   --output-dir ../stellarsafe-sdk/src/generated --overwrite
 ```
 
-The contract spec embedded in the Wasm describes every function, type, error and event.
+The contract spec embedded in the Wasm describes every function, type, error and event. The same spec is attached to each release as `stellarsafe_treasury.spec.json`, and is kept in this repo as [`spec/treasury.json`](../spec/treasury.json). [COMPATIBILITY.md](COMPATIBILITY.md) lists which client versions work with which contract version, what counts as a breaking change, and how to pin a release.
 
 ## Recommended client flows
 
