@@ -2,6 +2,8 @@
 
 Thanks for helping! This repository holds the security-critical part of StellarSafe, so the bar for changes is high. That bar is also what makes contributions here valuable.
 
+Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Setup
 
 ```sh

@@ -37,8 +37,20 @@ StellarSafe works one level higher. It is a **treasury workflow engine**: paymen
 
 The two fit together. A StellarSafe member can itself be a smart account (for example a passkey wallet), which gives hardware-grade signing *and* treasury-level policy.
 
+## StellarSafe repos
+
+| Repo | What it does |
+|------|--------------|
+| **stellarsafe-contracts** (this repo) | The Soroban treasury contract. It enforces every rule and is the source of truth for the interface |
+| [stellarsafe-sdk](https://github.com/stellarsafe-labs/stellarsafe-sdk) | TypeScript SDK for reading a treasury, simulating calls and building transactions |
+| [stellarsafe-api](https://github.com/stellarsafe-labs/stellarsafe-api) | Backend: indexes contract events, stores proposal descriptions, handles wallet sign-in and notifications. It cannot move funds |
+| [stellarsafe-web](https://github.com/stellarsafe-labs/stellarsafe-web) | Dashboard for managing treasuries in the browser |
+
+The SDK, API and web repos were built against older interfaces and don't work with this contract yet. [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) tracks which versions work together.
+
 ## Contents
 
+- [StellarSafe repos](#stellarsafe-repos)
 - [How it works](#how-it-works)
 - [Roles](#roles)
 - [Policies](#policies)
@@ -46,7 +58,7 @@ The two fit together. A StellarSafe member can itself be a smart account (for ex
 - [Building and testing](#building-and-testing)
 - [Deploying to testnet](#deploying-to-testnet)
 - [Repository layout](#repository-layout)
-- Further docs: [Threat model](docs/THREAT_MODEL.md) · [Upgrading](docs/UPGRADING.md) · [Integration guide (SDK / indexer / frontend)](docs/INTEGRATION.md) · [Compatibility](docs/COMPATIBILITY.md) · [Verifying a build](docs/VERIFYING.md) · [Contributing](CONTRIBUTING.md)
+- Further docs: [Threat model](docs/THREAT_MODEL.md) · [Upgrading](docs/UPGRADING.md) · [Integration guide (SDK / indexer / frontend)](docs/INTEGRATION.md) · [Compatibility](docs/COMPATIBILITY.md) · [Verifying a build](docs/VERIFYING.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## How it works
 
@@ -195,7 +207,7 @@ Error codes are listed in [`errors.rs`](contracts/treasury/src/errors.rs) and in
 Prerequisites: Rust stable with the `wasm32v1-none` target, and [stellar-cli](https://developers.stellar.org/docs/tools/cli) v30.0 or newer. soroban-sdk 30 refuses plain `cargo build` for Wasm.
 
 ```sh
-make test        # 129 native tests, incl. the model-based fuzz test
+make test        # native tests, incl. the model-based fuzz test
 make build       # stellar contract build -> target/wasm32v1-none/release/stellarsafe_treasury.wasm
 make test-wasm   # tests against the compiled Wasm, metered against mainnet limits
 make lint        # rustfmt + clippy -D warnings
