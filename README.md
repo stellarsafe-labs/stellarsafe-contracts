@@ -15,7 +15,7 @@ There is **no admin key**. Adding members, changing policies, raising budgets an
 
 > **Status: testnet only.** This code has not had an external security audit. Do not hold real assets with it until it has. See [SECURITY.md](SECURITY.md).
 >
-> **Live on testnet:** a demo treasury with real payments, a timelocked governance change, a guardian veto and a pause. See [docs/TESTNET.md](docs/TESTNET.md).
+> **Live on testnet:** a demo treasury with real payments, a timelocked governance change, a guardian veto, a pause and an unpause. See [docs/TESTNET.md](docs/TESTNET.md).
 
 ---
 
@@ -246,7 +246,7 @@ SOURCE=alice ./scripts/deploy-testnet.sh init.json
 
 The script refuses to target mainnet.
 
-To run the full end-to-end demo (fresh accounts, test asset, payments, rejections, quarterly budget, governance and payment timelocks, veto, pause), run `./scripts/testnet-demo.sh`, or let the **Testnet demo** workflow do it. Results are written to [docs/TESTNET.md](docs/TESTNET.md).
+To run the full end-to-end demo (fresh accounts, test asset, payments, rejections, quarterly budget, governance and payment timelocks, veto, pause, unpause), run `./scripts/testnet-demo.sh`, or let the **Testnet demo** workflow do it. Results are written to [docs/TESTNET.md](docs/TESTNET.md).
 
 ## Upgrading a deployment
 

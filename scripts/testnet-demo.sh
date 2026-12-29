@@ -3,25 +3,38 @@
 #
 # Creates fresh funded accounts and a test asset, deploys a treasury, then runs
 # payments, rejected payments, a quarterly budget, a timelocked governance
-# change, a payment timelock, a guardian veto and a pause. Every transaction is
-# written to docs/TESTNET.md with explorer links.
+# change, a payment timelock, a guardian veto, a pause and an unpause. Payments
+# are active at the end. Every transaction is written to docs/TESTNET.md with
+# explorer links.
 #
 #   ./scripts/testnet-demo.sh                  # needs stellar-cli >= 30.0
 #   NETWORK=local ./scripts/testnet-demo.sh    # dry run against `stellar container start local`;
 #                                              # writes target/local-demo.md instead
+#
+# On testnet it stops if keys from an earlier run exist, because replacing them
+# would leave that treasury without its members. Choose another name for the
+# new ones with KEY_PREFIX=...
 set -euo pipefail
 
 NET="${NETWORK:-testnet}"
 case "$NET" in
-  testnet) OUT=docs/TESTNET.md; DELAY=60 ;;
-  local) OUT=target/local-demo.md; DELAY=20 ;;
+  testnet) OUT=docs/TESTNET.md; DELAY=60; P="${KEY_PREFIX:-ssdemo}" ;;
+  local) OUT=target/local-demo.md; DELAY=20; P="${KEY_PREFIX:-sslocal}" ;;
   *) echo "NETWORK must be testnet or local, not '$NET'" >&2; exit 1 ;;
 esac
 # DELAY: governance and payment timelocks in seconds, short for the demo.
+# P: key-name prefix.
 EXPLORER=https://stellar.expert/explorer/testnet
 WASM=target/wasm32v1-none/release/stellarsafe_treasury.wasm
 UNIT=10000000    # 7 decimals
-P="ssdemo"       # key-name prefix
+ACCOUNTS=(alice bob carol guardian vendor stranger issuer)
+
+for k in "${ACCOUNTS[@]}"; do
+  if [[ "$NET" == testnet ]] && stellar keys address "$P-$k" >/dev/null 2>&1; then
+    echo "Key $P-$k already exists and may belong to a live demo treasury. Set KEY_PREFIX to use other names." >&2
+    exit 1
+  fi
+done
 
 log() { printf '\n\033[1m== %s\033[0m\n' "$*" >&2; }
 addr() { stellar keys address "$P-$1"; }
@@ -67,7 +80,7 @@ stellar contract build >/dev/null
 WASM_HASH=$(sha256sum "$WASM" | cut -d' ' -f1)
 
 log "Accounts (funded by friendbot)"
-for k in alice bob carol guardian vendor stranger issuer; do
+for k in "${ACCOUNTS[@]}"; do
   stellar keys generate "$P-$k" --network "$NET" --fund --overwrite >/dev/null 2>&1
   echo "  $k: $(addr $k)" >&2
 done
@@ -204,14 +217,24 @@ call "Alice approves #$ID" alice "$TREASURY" -- approve --approver "$(addr alice
 call "Guardian pauses payments" guardian "$TREASURY" -- pause --guardian "$(addr guardian)"
 expect_err "Executing #$ID while paused" 406 alice "$TREASURY" -- execute --executor "$(addr alice)" --id "$ID"
 
+log "Unpause through governance"
+BLOCKED=$ID
+call "Alice proposes Unpause" alice "$TREASURY" -- propose --proposer "$(addr alice)" --action '"Unpause"' --ttl 3600
+ID=$RESULT
+call "Alice approves #$ID" alice "$TREASURY" -- approve --approver "$(addr alice)" --id "$ID"
+call "Bob approves #$ID (threshold reached, timelock starts)" bob "$TREASURY" -- approve --approver "$(addr bob)" --id "$ID"
+echo "  waiting $((DELAY + 10))s for the timelock..." >&2; sleep $((DELAY + 10))
+call "Alice executes #$ID after the timelock: payments active again" alice "$TREASURY" -- execute --executor "$(addr alice)" --id "$ID"
+call "Alice executes #$BLOCKED: the payment blocked by the pause, 10 SSUSD paid" alice "$TREASURY" -- execute --executor "$(addr alice)" --id "$BLOCKED"
+
 log "Final state"
 VENDOR_BAL=$(stellar contract invoke --id "$TOKEN" --source "$P-alice" --network "$NET" --send no -- balance --id "$(addr vendor)")
 TREASURY_BAL=$(stellar contract invoke --id "$TOKEN" --source "$P-alice" --network "$NET" --send no -- balance --id "$TREASURY")
 BUDGET=$(stellar contract invoke --id "$TREASURY" --source "$P-alice" --network "$NET" --send no -- get_budget --department 1 --token "$TOKEN")
 BUDGET2=$(stellar contract invoke --id "$TREASURY" --source "$P-alice" --network "$NET" --send no -- get_budget --department 2 --token "$TOKEN")
 TIMELOCK=$(stellar contract invoke --id "$TREASURY" --source "$P-alice" --network "$NET" --send no -- get_payment_timelock --token "$TOKEN")
-# 100 + 750 + 400 + 1,500 paid out of 21,000.
-if [[ "$VENDOR_BAL" != "\"$((2750 * UNIT))\"" || "$TREASURY_BAL" != "\"$((18250 * UNIT))\"" ]]; then
+# 100 + 750 + 400 + 1,500 + 10 paid out of 21,000.
+if [[ "$VENDOR_BAL" != "\"$((2760 * UNIT))\"" || "$TREASURY_BAL" != "\"$((18240 * UNIT))\"" ]]; then
   echo "unexpected final balances: vendor $VENDOR_BAL, treasury $TREASURY_BAL" >&2; exit 1
 fi
 
@@ -241,7 +264,7 @@ fi
   echo
   echo "## Final state"
   echo
-  echo "- Vendor balance: \`$VENDOR_BAL\` (2,750 SSUSD; 7 decimals)"
+  echo "- Vendor balance: \`$VENDOR_BAL\` (2,760 SSUSD; 7 decimals)"
   echo "- Treasury balance: \`$TREASURY_BAL\`"
   echo "- Department 1 budget: \`$BUDGET\`"
   echo "- Department 2 budget: \`$BUDGET2\`"
