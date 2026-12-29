@@ -8,9 +8,11 @@
 #![cfg(feature = "wasm-tests")]
 
 use soroban_sdk::{
-    testutils::{Address as _, Ledger as _},
+    testutils::{Address as _, Events as _, Ledger as _},
     token::{StellarAssetClient, TokenClient},
-    vec, Address, Env, Map,
+    vec,
+    xdr::{AccountId, ContractEventBody, Limits, PublicKey, ScAddress, ScVal, Uint256, WriteXdr},
+    Address, Env, Map, TryFromVal, Vec,
 };
 
 #[allow(clippy::too_many_arguments)]
@@ -175,4 +177,92 @@ fn timelocked_governance_on_wasm() {
     let now = s.env.ledger().timestamp();
     s.env.ledger().set_timestamp(now + TTL);
     s.client.execute(&s.members[0], &id);
+}
+
+/// Network limit on events plus return value, per transaction (testnet and
+/// mainnet).
+const MAX_EVENT_BYTES: u32 = 16_384;
+/// Room kept free for the deploy's return value and for a factory contract
+/// that deploys the treasury and emits its own event.
+const EVENT_HEADROOM: u32 = 512;
+
+/// Account addresses are 4 bytes longer in XDR than contract addresses.
+fn account(env: &Env, n: u32) -> Address {
+    let mut key = [7u8; 32];
+    key[..4].copy_from_slice(&n.to_be_bytes());
+    let id = AccountId(PublicKey::PublicKeyTypeEd25519(Uint256(key)));
+    Address::try_from_val(env, &ScAddress::Account(id)).unwrap()
+}
+
+/// 50 members, 20 assets with 60 tiers, 20 budgets and 20 recipients: the
+/// largest setup the constructor accepts (`MAX_*` in `types.rs`).
+#[test]
+fn largest_setup_deploys_within_mainnet_limits_on_wasm() {
+    let env = Env::default();
+    let mut members = Map::new(&env);
+    for i in 0..50 {
+        members.set(account(&env, i), 0b1111);
+    }
+    let mut asset_policies = Map::new(&env);
+    let mut budgets = Vec::new(&env);
+    let mut allowlist = Vec::new(&env);
+    for i in 0..20 {
+        let token = account(&env, 1_000 + i);
+        let mut tiers = Vec::new(&env);
+        for t in 0..3u32 {
+            tiers.push_back(ApprovalTier {
+                min_amount: t as i128,
+                approvals: t + 1,
+            });
+        }
+        let policy = AssetPolicy {
+            max_amount: i128::MAX,
+            tiers,
+        };
+        asset_policies.set(token.clone(), policy);
+        budgets.push_back(BudgetInit {
+            department: i,
+            token,
+            budget: Budget {
+                limit: i128::MAX,
+                period: Period::Fixed(TTL),
+            },
+        });
+        allowlist.push_back(account(&env, 2_000 + i));
+    }
+    let init = InitConfig {
+        members,
+        governance_threshold: 2,
+        governance_delay: TTL,
+        max_proposal_ttl: 30 * TTL,
+        allowlist_enabled: true,
+        allowlist,
+        asset_policies,
+        budgets,
+    };
+
+    // Panics if the deploy exceeds any mainnet limit.
+    let id = env.register(treasury::WASM, (init,));
+    let res = env.cost_estimate().resources();
+    std::println!("largest deploy: {res:#?}");
+
+    let all = env.events().all().filter_by_contract(&id);
+    let [event] = all.events() else {
+        panic!("expected one event, got {}", all.events().len());
+    };
+    let ContractEventBody::V0(body) = &event.body;
+    assert_eq!(
+        body.topics.to_vec(),
+        [ScVal::Symbol("treasury_initialized".try_into().unwrap())]
+    );
+    let size = event.to_xdr(Limits::none()).unwrap().len() as u32;
+    std::println!("treasury_initialized: {size} bytes");
+    assert!(
+        size + EVENT_HEADROOM <= MAX_EVENT_BYTES,
+        "event is {size} bytes"
+    );
+
+    let client = treasury::Client::new(&env, &id);
+    assert_eq!(client.get_members().len(), 50);
+    assert_eq!(client.get_policy_assets().len(), 20);
 }

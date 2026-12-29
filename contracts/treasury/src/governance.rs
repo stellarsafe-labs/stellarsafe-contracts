@@ -8,9 +8,10 @@ use crate::payments::validate_payment;
 use crate::policy::{max_tier_approvals, validate_asset_policy, validate_budget};
 use crate::storage as st;
 use crate::types::{
-    Action, AssetPolicy, Config, PaymentTimelock, ALL_ROLES, MAX_ASSETS, MAX_GOVERNANCE_DELAY,
-    MAX_MEMBERS, MAX_PAYMENT_DELAY, MAX_PROPOSAL_TTL_CAP, MIN_PROPOSAL_TTL_CAP, ROLE_APPROVER,
-    ROLE_EXECUTOR, ROLE_PROPOSER,
+    Action, AssetPolicy, Config, InitConfig, PaymentTimelock, ALL_ROLES, MAX_ASSETS,
+    MAX_GOVERNANCE_DELAY, MAX_INIT_ALLOWLIST, MAX_INIT_BUDGETS, MAX_INIT_TIERS, MAX_MEMBERS,
+    MAX_PAYMENT_DELAY, MAX_PROPOSAL_TTL_CAP, MIN_PROPOSAL_TTL_CAP, ROLE_APPROVER, ROLE_EXECUTOR,
+    ROLE_PROPOSER,
 };
 
 fn validate_roles(roles: u32) -> Result<(), Error> {
@@ -30,6 +31,23 @@ pub fn validate_member(env: &Env, member: &Address, roles: u32) -> Result<(), Er
 pub fn validate_ttl_cap(ttl: u64) -> Result<(), Error> {
     if !(MIN_PROPOSAL_TTL_CAP..=MAX_PROPOSAL_TTL_CAP).contains(&ttl) {
         return Err(Error::InvalidTtl);
+    }
+    Ok(())
+}
+
+/// Keeps the starting state small enough for the `treasury_initialized` event.
+/// Member and asset counts are limited by `check_invariants`.
+pub fn validate_init_size(init: &InitConfig) -> Result<(), Error> {
+    let tiers = init
+        .asset_policies
+        .values()
+        .iter()
+        .fold(0u32, |sum, p| sum.saturating_add(p.tiers.len()));
+    if tiers > MAX_INIT_TIERS
+        || init.budgets.len() > MAX_INIT_BUDGETS
+        || init.allowlist.len() > MAX_INIT_ALLOWLIST
+    {
+        return Err(Error::InitTooLarge);
     }
     Ok(())
 }

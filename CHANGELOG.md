@@ -3,6 +3,7 @@
 ## [0.1.0] - Unreleased
 
 ### Added
+- `treasury_initialized` event: the constructor emits the full starting state (config, members, asset policies, budgets, allowlist), so indexers can rebuild a treasury from events. To keep it within the network's event size limit, the constructor accepts at most 60 tiers in total, 20 budgets and 20 recipients; error `InitTooLarge` (114).
 - `Period::CalendarQuarter`: department budgets that reset at the start of each UTC calendar quarter.
 - `prune_proposals(ids)`: anyone can delete proposals closed for at least 30 days (`PROPOSAL_RETENTION`); `proposal_pruned` event; error `ProposalNotPrunable` (308).
 - Optional independent execution (`SetIndependentExecutor`, view `independent_executor`): nobody can execute a proposal their own approval counts on. Errors `NoIndependentExecutor` (113) and `ExecutorApproved` (309).
