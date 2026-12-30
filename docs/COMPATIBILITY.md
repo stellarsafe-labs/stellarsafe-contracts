@@ -8,15 +8,16 @@ A row is marked compatible only after that version has been tested against a tre
 
 | Contract | SDK | API | Web |
 |----------|-----|-----|-----|
-| [0.1.0-rc.1](https://github.com/stellarsafe-labs/stellarsafe-contracts/releases/tag/v0.1.0-rc.1) (pre-release) | [0.2.0](https://www.npmjs.com/package/@stellarsafe/sdk/v/0.2.0) | none yet | none yet |
+| [0.1.0-rc.1](https://github.com/stellarsafe-labs/stellarsafe-contracts/releases/tag/v0.1.0-rc.1) (pre-release) | [0.2.0](https://www.npmjs.com/package/@stellarsafe/sdk/v/0.2.0) | [main at b989dc9 (no release yet)](https://github.com/stellarsafe-labs/stellarsafe-api/commit/b989dc9b3aa13a46631cefbb1071b189e99d2709) | none yet |
 
 **SDK 0.2.0 works with `v0.1.0-rc.1`** and is on npm: `npm install @stellarsafe/sdk`. It pins that contract release in [`contract.lock.json`](https://github.com/stellarsafe-labs/stellarsafe-sdk/blob/v0.2.0/contract.lock.json), and its end-to-end tests against testnet [pass in CI](https://github.com/stellarsafe-labs/stellarsafe-sdk/actions/runs/52554923354) on the released commit (2026-12-29). SDK 0.1.0 was never published and used a different interface.
 
-**The API and web repos don't work with this contract yet.** Each was built against a different interface. Checked on 2026-12-28, by reading the code on each `main` branch:
+**The API's `main` branch works with `v0.1.0-rc.1`**, but has no release yet. It pins that contract release in its [`contract.lock.json`](https://github.com/stellarsafe-labs/stellarsafe-api/blob/b989dc9b3aa13a46631cefbb1071b189e99d2709/contract.lock.json) and uses SDK 0.2.0. Its end-to-end tests compare what the API returns with the contract's own views on the shared testnet treasury, and [pass in CI](https://github.com/stellarsafe-labs/stellarsafe-api/actions/runs/52740717567) at commit `b989dc9` (2026-12-30). Not covered yet: the reason an open proposal is blocked, because that treasury has no open proposals.
+
+**The web repo doesn't work with this contract yet.** It was built against a different interface. Checked on 2026-12-28, by reading the code on its `main` branch:
 
 | Repo | Commit | Main differences from this contract |
 |------|--------|-------------------------------------|
-| [stellarsafe-api](https://github.com/stellarsafe-labs/stellarsafe-api) 0.1.0 | `0514859` | Indexes other event names (`init`, `mem_add`, `proposed`, `executed`, ...). Reads departments as symbols and expects a single policy per treasury |
 | [stellarsafe-web](https://github.com/stellarsafe-labs/stellarsafe-web) 0.1.0 | `847359c` | Calls `get_policy`, `get_period_spend`, `execute_payment` and `cancel_payment`, which do not exist |
 
 Update this page in the same PR that makes a version compatible.
